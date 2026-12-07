@@ -380,6 +380,7 @@ h1{font-size:clamp(2.2rem,3.7vw,3.4rem);text-wrap:balance}
 h2{font-size:clamp(1.7rem,3.3vw,2.4rem);margin-bottom:14px}
 h3{font-size:1.06rem;letter-spacing:-.01em;line-height:1.35}
 p{max-width:40.37em}
+main p:is(:not([class]),.lead,.sc-solves)+p:not([class]){margin-top:16px}
 a{color:var(--navy);text-decoration:none}
 a:hover{color:var(--navy)}
 :focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{
@@ -406,6 +407,7 @@ main section.center .pain-grid{margin-left:auto;margin-right:auto}
 .deliver,.hero-card,.hcard,.tldr,.notes,.stat,.pricebox,.midcta,.inline-cta,.qa,.form-card,.fcase,
 [data-block="qa"] details{text-align:left}
 main section.center .midcta{text-align:left}
+main section:is(.sec-tint,.services,[style*="var(--offwhite)"])+section[style*="padding-top:0"]:has(>.wrap>:is(.midcta,.inline-cta)){padding-top:var(--s-sec)!important}
 .page-hero>.wrap:first-child:not(.hero-2col):not(:has(.crumb)){text-align:center}
 .page-hero>.wrap:first-child:not(.hero-2col):not(:has(.crumb)) .kicker,
 .page-hero>.wrap:first-child:not(.hero-2col):not(:has(.crumb)) .lead,
@@ -564,6 +566,20 @@ display:inline-flex;align-items:center;justify-content:center;font:700 .92rem/1.
 .hero-art{grid-template-columns:1fr;max-width:none}
 .hero-art>:nth-child(4),.hero-art[data-cards="2"]>:nth-child(3){grid-column:auto}
 }
+#heroArt{display:block;padding:0;min-height:640px}
+#heroArt .hcard{position:absolute;width:min(300px,64%)}
+#heroArt .hc-code{z-index:1;--rot:3deg;padding:0;overflow:hidden}
+#heroArt .hc-metric{z-index:3;--rot:-2deg}
+#heroArt .hc-msg{z-index:2;--rot:-1.4deg}
+@media(max-width:1024px){
+#heroArt{display:grid;grid-template-columns:1fr 1fr;gap:16px;min-height:0}
+#heroArt .hcard{position:static;width:auto}
+#heroArt .hc-msg{grid-column:1/-1}
+}
+@media(max-width:640px){
+#heroArt{grid-template-columns:1fr}
+#heroArt .hc-msg{grid-column:auto}
+}
 html.js .hero-art .hcard,html.js .hero-art .hero-card{opacity:0;
 transform:translate(0,26px) rotate(var(--rot,0deg)) scale(.97);
 transition:opacity .6s var(--ease),transform .6s var(--ease)}
@@ -610,7 +626,7 @@ border-radius:var(--r);padding:20px 26px;box-shadow:none}
 .midcta p b{color:var(--ink)}
 .inline-cta{background:var(--chip);border:1px solid var(--line);border-radius:12px;padding:14px 20px}
 .inline-cta p{color:var(--ink);font:500 .95rem/1.5 var(--font)}
-.inline-cta a{display:inline-flex;align-items:center;min-height:44px;color:var(--navy);font-weight:700}
+.inline-cta a{display:inline;padding:11px 0;color:var(--navy);font-weight:700}
 .your-time,.slot{margin-top:var(--s-card);display:inline-block;background:var(--chip);
 border:0;border-radius:12px;padding:14px 20px;font:500 .95rem/1.35 var(--font);color:var(--ink)}
 .inc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0 var(--s-card);max-width:980px;
@@ -661,6 +677,7 @@ transform:none;margin:0}
 .wk::before,.mstep::before,.tl-item::before,.wcard::before{content:"";position:absolute;left:12px;top:12px;
 width:12px;height:12px;border-radius:50%;background:var(--navy);border:0;box-shadow:none;transform:none}
 .mstep::before,.wcard::before{display:none}
+main .seq+p{margin-top:var(--s-card)}
 .wk-n,.tl-date,.step .when{position:static;display:block;margin:0 0 8px;
 font:600 .82rem/1 var(--font);letter-spacing:.09em;text-transform:uppercase;color:var(--navy)}
 .wk-n::before{display:none}
@@ -676,6 +693,7 @@ html.js .step.in .seg::before{background:var(--navy)}
 transition:transform .6s var(--ease) .15s}
 html.js .step .seg::before{transform:scaleY(0)}
 html.js .step.in .seg::before{transform:scaleY(1)}
+.steps .step:has(>.seg)::after{display:none}
 .lanes{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-card);margin-top:var(--s-head)}
 .lanes[data-lanes="3"]{grid-template-columns:repeat(3,1fr)}
 .lane{padding:30px;background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
@@ -771,6 +789,7 @@ color:var(--navy);font-variant-numeric:tabular-nums;margin-bottom:10px}
 .f-body h3{color:var(--ink)}
 .f-note{color:var(--body);border-left-color:var(--chip)}
 .faq{gap:var(--s-card)}
+main section.faq.sec-tint{max-width:none;margin:0;display:block}
 .faq details{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);
 padding:0 24px;transition:border-color .2s var(--ease)}
 .faq details[open]{border-color:rgba(79,70,229,.35)}
@@ -817,7 +836,7 @@ color:var(--body)!important;margin:0 auto 22px;font-size:1.1rem;max-width:36.59e
 [style*="color:#c7d3e0"]{color:var(--body)!important}
 .svc-grid,.svc-grid.svc-grid-3{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--s-card);margin-top:var(--s-head)}
 .svc-grid>*{flex:1 1 260px;max-width:360px;min-width:0}
-.svc-grid>[data-flag]{flex-basis:100%;max-width:none}
+.svc-grid>:is([data-flag],.svc-flag){flex-basis:100%;max-width:none}
 @media(min-width:901px){
 .svc-grid:has(>:nth-child(5):last-child)>*{flex-basis:300px;max-width:calc((100% - 2*var(--s-card))/3)}
 }
@@ -837,8 +856,14 @@ margin-left:0;margin-right:0;align-self:stretch}
 background:linear-gradient(135deg,#fff 55%,var(--chip))}
 .chooser{gap:var(--s-card)}
 .choose{padding:20px 22px}
-.choose .ci,.choose:nth-child(2) .ci,.choose:nth-child(3) .ci{background:var(--chip);border-radius:12px}
-.choose .ci svg,.choose:nth-child(2) .ci svg{stroke:var(--navy)}
+.choose .ci,.choose:nth-child(n) .ci{background:var(--chip);border-radius:12px}
+.choose .ci svg,.choose:nth-child(n) .ci svg{stroke:var(--navy)}
+@media(min-width:1200px){.chooser:has(>.choose:nth-child(5):last-child){grid-template-columns:repeat(5,1fr)}}
+@media(min-width:901px) and (max-width:1199px){
+.chooser:has(>.choose:nth-child(5):last-child){grid-template-columns:repeat(6,1fr)}
+.chooser:has(>.choose:nth-child(5):last-child)>.choose{grid-column:span 2}
+.chooser:has(>.choose:nth-child(5):last-child)>.choose:nth-child(4){grid-column:2/span 2}
+}
 .choose .cn{font:800 1.05rem/1.3 var(--font-head);color:var(--ink)}
 .choose .cb{color:var(--body)}
 .choose .cp{font:600 .82rem/1.35 var(--font);color:var(--navy)}
@@ -906,8 +931,11 @@ nav.toc a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;
 border-radius:999px;background:#fff;font:600 .86rem/1.35 var(--font);color:var(--body)}
 nav.toc a:hover{color:var(--navy);border-color:var(--navy)}
 @media(min-width:1100px){
-.prose[data-toc]{max-width:none;display:grid;grid-template-columns:minmax(0,40.37em) 240px;gap:56px;align-items:start}
+.prose[data-toc]{max-width:none;display:grid;grid-template-columns:minmax(0,40.37em) 240px;column-gap:56px;row-gap:0;align-items:start}
 .prose[data-toc]>*{grid-column:1}
+main .prose.prose[data-toc]>:is(p,ul,ol)+p{margin-top:0}
+main .prose.prose[data-toc]>:is(p,ul,ol)+h2{margin-top:32px}
+main .prose.prose[data-toc]>p+.dtable-wrap{margin-top:24px}
 .prose[data-toc]>nav.toc{grid-column:2;grid-row:1/span 60;position:sticky;top:96px;margin:0}
 nav.toc ol{flex-direction:column;gap:0}
 nav.toc a{border:0;background:none;padding:0;min-height:40px;border-radius:0}
@@ -969,7 +997,7 @@ letter-spacing:.12em;text-transform:uppercase;padding:8px 14px;border-radius:99p
 background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow)}
 .dtable{position:relative}
 .dtable caption{caption-side:top;text-align:left;font:600 .82rem/1.4 var(--font);letter-spacing:.09em;
-text-transform:uppercase;color:var(--body);padding:0 0 12px;width:100%}
+text-transform:uppercase;color:var(--body);padding:0 0 12px 2px;width:100%}
 .dtable th,.dtable td{padding:14px 18px;text-align:left;font-size:.95rem;border-top:1px solid var(--line)}
 .dtable thead th{background:var(--chip);border-top:0;color:var(--ink);
 font:700 .82rem/1.3 var(--font);letter-spacing:.06em;text-transform:uppercase}
@@ -984,6 +1012,8 @@ font:700 .82rem/1.3 var(--font);letter-spacing:.06em;text-transform:uppercase}
 .dtable tbody th{padding:0 0 8px;border:0;font-size:1rem}
 .dtable td{padding:3px 0;border:0;display:flex;justify-content:space-between;gap:16px}
 .dtable td::before{content:attr(data-l);color:var(--body);font-weight:600}
+.dtable caption{display:block;padding:14px 18px 12px;background:var(--chip);border-bottom:1px solid var(--line)}
+.dtable tbody tr:first-child{border-top:0}
 }
 .person{background:transparent;border:0}
 .person .wrap{grid-template-columns:.8fr 1.2fr;gap:44px}
@@ -1132,6 +1162,7 @@ footer li a,footer a,.tb-mail{display:inline-flex;align-items:center;min-height:
 .faq summary,.qa summary{min-height:46px;display:flex;align-items:center}
 footer li{margin-bottom:0}
 .cta-pair .btn,.hero-cta .btn,.hero-actions .btn,.midcta .btn,.mc-btns .btn{min-height:48px}
+.midcta .mc-btns .btn{flex:1 1 auto;white-space:nowrap}
 }
 @media(max-width:420px){
 .wrap{padding-left:16px;padding-right:16px}
@@ -1311,122 +1342,8 @@ html.js .step .seg::before{transform:scaleY(1)!important}
   <div style="max-width:780px;margin:26px auto 0;text-align:left"><details><summary>We do domestic and commercial. Should they share a site?</summary><p>Usually they should be clearly separated sections at minimum, sometimes separate sites. The two buyers want different proof and different language.</p></details><details><summary>Do we need pages for every town?</summary><p>No, and building fifty of them tends to hurt. A smaller number of genuine area pages, plus a properly maintained Business Profile, does more.</p></details><details><summary>Most of our work comes from contracts, not the web.</summary><p>Contracts still start with someone shortlisting, and the shortlist is checked online. The site's job is to survive that check rather than to win the contract on its own.</p></details><details><summary>How quickly can local rankings move?</summary><p>Map results can move within weeks when the Business Profile has been neglected, which is faster than most search work. Organic pages still take months.</p></details><details><summary>Can you work with our existing site?</summary><p>Often yes. If it cannot convert what it already gets, I will say so before selling you traffic to send at it.</p></details><details><summary>What does it cost?</summary><p>Every price is published. A <a href="/services/website-rebuild/">rebuild</a> starts at 1,450 euro fixed, monthly work at 490 euro, and the 15 point check is free.</p></details></div>
 </div></section>
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<!-- linkstrip:industries:start --><section class="lstrip center"><div class="wrap"><h2>Other kinds of company I build for</h2><ul><li><a href="/industries/it-managed-services/">IT and managed services</a></li><li><a href="/industries/engineering-manufacturing/">Engineering and manufacturing</a></li><li><a href="/industries/logistics-fulfilment/">Logistics and fulfilment</a></li><li><a href="/industries/consultancies/">Consultancies</a></li><li><a href="/industries/saas/">SaaS companies</a></li><li><a href="/industries/">All industries</a></li></ul></div></section><!-- linkstrip:industries:end -->
-<!-- linkstrip:services:start --><section class="lstrip center"><div class="wrap"><h2>What I do for them</h2><ul><li><a href="/services/website-rebuild/">Website redesign</a></li><li><a href="/services/seo/">Search rankings</a></li><li><a href="/services/technical-seo/">Technical SEO</a></li><li><a href="/services/seo-content/">SEO content</a></li><li><a href="/services/google-ads-management/">Google Ads</a></li><li><a href="/services/meta-ads-management/">Meta Ads</a></li><li><a href="/services/landing-pages/">Landing pages</a></li><li><a href="/services/shopify-migration/">Shopify migration</a></li><li><a href="/services/gdpr-consent/">GDPR and consent</a></li><li><a href="/services/custom-systems/">Custom systems</a></li><li><a href="/services/">All services</a></li></ul></div></section><!-- linkstrip:services:end -->
+<!-- linkstrip:industries:start --><section class="lstrip center"><div class="wrap"><h2 id="other-kinds-of-company-i-build-for">Other kinds of company I build for</h2><ul><li><a href="/industries/it-managed-services/">IT and managed services</a></li><li><a href="/industries/engineering-manufacturing/">Engineering and manufacturing</a></li><li><a href="/industries/logistics-fulfilment/">Logistics and fulfilment</a></li><li><a href="/industries/consultancies/">Consultancies</a></li><li><a href="/industries/saas/">SaaS companies</a></li><li><a href="/industries/">All industries</a></li></ul></div></section><!-- linkstrip:industries:end -->
+<!-- linkstrip:services:start --><section class="lstrip center"><div class="wrap"><h2 id="what-i-do-for-them">What I do for them</h2><ul><li><a href="/services/website-rebuild/">Website redesign</a></li><li><a href="/services/seo/">Search rankings</a></li><li><a href="/services/technical-seo/">Technical SEO</a></li><li><a href="/services/seo-content/">SEO content</a></li><li><a href="/services/google-ads-management/">Google Ads</a></li><li><a href="/services/meta-ads-management/">Meta Ads</a></li><li><a href="/services/landing-pages/">Landing pages</a></li><li><a href="/services/shopify-migration/">Shopify migration</a></li><li><a href="/services/gdpr-consent/">GDPR and consent</a></li><li><a href="/services/custom-systems/">Custom systems</a></li><li><a href="/services/">All services</a></li></ul></div></section><!-- linkstrip:services:end -->
 <section class="center" data-block="close">
   <div class="wrap">
     <h2>Find out what your site could be doing.<span class="bar"></span></h2>
@@ -1497,7 +1414,7 @@ html.js .step .seg::before{transform:scaleY(1)!important}
       <div>
         <h4>Company</h4>
         <ul>
-          <li><a href="/#reviews">Reviews</a></li>
+          <li><a href="/#testimonials">Reviews</a></li>
           <li><a href="/pricing/">Pricing</a></li>
           <li><a href="/about/">About</a></li>
           <li><a href="/contact/">Contact</a></li>

@@ -432,6 +432,7 @@ h1{font-size:clamp(2.2rem,3.7vw,3.4rem);text-wrap:balance}
 h2{font-size:clamp(1.7rem,3.3vw,2.4rem);margin-bottom:14px}
 h3{font-size:1.06rem;letter-spacing:-.01em;line-height:1.35}
 p{max-width:40.37em}
+main p:is(:not([class]),.lead,.sc-solves)+p:not([class]){margin-top:16px}
 a{color:var(--navy);text-decoration:none}
 a:hover{color:var(--navy)}
 :focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{
@@ -458,6 +459,7 @@ main section.center .pain-grid{margin-left:auto;margin-right:auto}
 .deliver,.hero-card,.hcard,.tldr,.notes,.stat,.pricebox,.midcta,.inline-cta,.qa,.form-card,.fcase,
 [data-block="qa"] details{text-align:left}
 main section.center .midcta{text-align:left}
+main section:is(.sec-tint,.services,[style*="var(--offwhite)"])+section[style*="padding-top:0"]:has(>.wrap>:is(.midcta,.inline-cta)){padding-top:var(--s-sec)!important}
 .page-hero>.wrap:first-child:not(.hero-2col):not(:has(.crumb)){text-align:center}
 .page-hero>.wrap:first-child:not(.hero-2col):not(:has(.crumb)) .kicker,
 .page-hero>.wrap:first-child:not(.hero-2col):not(:has(.crumb)) .lead,
@@ -616,6 +618,20 @@ display:inline-flex;align-items:center;justify-content:center;font:700 .92rem/1.
 .hero-art{grid-template-columns:1fr;max-width:none}
 .hero-art>:nth-child(4),.hero-art[data-cards="2"]>:nth-child(3){grid-column:auto}
 }
+#heroArt{display:block;padding:0;min-height:640px}
+#heroArt .hcard{position:absolute;width:min(300px,64%)}
+#heroArt .hc-code{z-index:1;--rot:3deg;padding:0;overflow:hidden}
+#heroArt .hc-metric{z-index:3;--rot:-2deg}
+#heroArt .hc-msg{z-index:2;--rot:-1.4deg}
+@media(max-width:1024px){
+#heroArt{display:grid;grid-template-columns:1fr 1fr;gap:16px;min-height:0}
+#heroArt .hcard{position:static;width:auto}
+#heroArt .hc-msg{grid-column:1/-1}
+}
+@media(max-width:640px){
+#heroArt{grid-template-columns:1fr}
+#heroArt .hc-msg{grid-column:auto}
+}
 html.js .hero-art .hcard,html.js .hero-art .hero-card{opacity:0;
 transform:translate(0,26px) rotate(var(--rot,0deg)) scale(.97);
 transition:opacity .6s var(--ease),transform .6s var(--ease)}
@@ -662,7 +678,7 @@ border-radius:var(--r);padding:20px 26px;box-shadow:none}
 .midcta p b{color:var(--ink)}
 .inline-cta{background:var(--chip);border:1px solid var(--line);border-radius:12px;padding:14px 20px}
 .inline-cta p{color:var(--ink);font:500 .95rem/1.5 var(--font)}
-.inline-cta a{display:inline-flex;align-items:center;min-height:44px;color:var(--navy);font-weight:700}
+.inline-cta a{display:inline;padding:11px 0;color:var(--navy);font-weight:700}
 .your-time,.slot{margin-top:var(--s-card);display:inline-block;background:var(--chip);
 border:0;border-radius:12px;padding:14px 20px;font:500 .95rem/1.35 var(--font);color:var(--ink)}
 .inc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0 var(--s-card);max-width:980px;
@@ -713,6 +729,7 @@ transform:none;margin:0}
 .wk::before,.mstep::before,.tl-item::before,.wcard::before{content:"";position:absolute;left:12px;top:12px;
 width:12px;height:12px;border-radius:50%;background:var(--navy);border:0;box-shadow:none;transform:none}
 .mstep::before,.wcard::before{display:none}
+main .seq+p{margin-top:var(--s-card)}
 .wk-n,.tl-date,.step .when{position:static;display:block;margin:0 0 8px;
 font:600 .82rem/1 var(--font);letter-spacing:.09em;text-transform:uppercase;color:var(--navy)}
 .wk-n::before{display:none}
@@ -728,6 +745,7 @@ html.js .step.in .seg::before{background:var(--navy)}
 transition:transform .6s var(--ease) .15s}
 html.js .step .seg::before{transform:scaleY(0)}
 html.js .step.in .seg::before{transform:scaleY(1)}
+.steps .step:has(>.seg)::after{display:none}
 .lanes{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-card);margin-top:var(--s-head)}
 .lanes[data-lanes="3"]{grid-template-columns:repeat(3,1fr)}
 .lane{padding:30px;background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
@@ -823,6 +841,7 @@ color:var(--navy);font-variant-numeric:tabular-nums;margin-bottom:10px}
 .f-body h3{color:var(--ink)}
 .f-note{color:var(--body);border-left-color:var(--chip)}
 .faq{gap:var(--s-card)}
+main section.faq.sec-tint{max-width:none;margin:0;display:block}
 .faq details{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);
 padding:0 24px;transition:border-color .2s var(--ease)}
 .faq details[open]{border-color:rgba(79,70,229,.35)}
@@ -869,7 +888,7 @@ color:var(--body)!important;margin:0 auto 22px;font-size:1.1rem;max-width:36.59e
 [style*="color:#c7d3e0"]{color:var(--body)!important}
 .svc-grid,.svc-grid.svc-grid-3{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--s-card);margin-top:var(--s-head)}
 .svc-grid>*{flex:1 1 260px;max-width:360px;min-width:0}
-.svc-grid>[data-flag]{flex-basis:100%;max-width:none}
+.svc-grid>:is([data-flag],.svc-flag){flex-basis:100%;max-width:none}
 @media(min-width:901px){
 .svc-grid:has(>:nth-child(5):last-child)>*{flex-basis:300px;max-width:calc((100% - 2*var(--s-card))/3)}
 }
@@ -889,8 +908,14 @@ margin-left:0;margin-right:0;align-self:stretch}
 background:linear-gradient(135deg,#fff 55%,var(--chip))}
 .chooser{gap:var(--s-card)}
 .choose{padding:20px 22px}
-.choose .ci,.choose:nth-child(2) .ci,.choose:nth-child(3) .ci{background:var(--chip);border-radius:12px}
-.choose .ci svg,.choose:nth-child(2) .ci svg{stroke:var(--navy)}
+.choose .ci,.choose:nth-child(n) .ci{background:var(--chip);border-radius:12px}
+.choose .ci svg,.choose:nth-child(n) .ci svg{stroke:var(--navy)}
+@media(min-width:1200px){.chooser:has(>.choose:nth-child(5):last-child){grid-template-columns:repeat(5,1fr)}}
+@media(min-width:901px) and (max-width:1199px){
+.chooser:has(>.choose:nth-child(5):last-child){grid-template-columns:repeat(6,1fr)}
+.chooser:has(>.choose:nth-child(5):last-child)>.choose{grid-column:span 2}
+.chooser:has(>.choose:nth-child(5):last-child)>.choose:nth-child(4){grid-column:2/span 2}
+}
 .choose .cn{font:800 1.05rem/1.3 var(--font-head);color:var(--ink)}
 .choose .cb{color:var(--body)}
 .choose .cp{font:600 .82rem/1.35 var(--font);color:var(--navy)}
@@ -958,8 +983,11 @@ nav.toc a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;
 border-radius:999px;background:#fff;font:600 .86rem/1.35 var(--font);color:var(--body)}
 nav.toc a:hover{color:var(--navy);border-color:var(--navy)}
 @media(min-width:1100px){
-.prose[data-toc]{max-width:none;display:grid;grid-template-columns:minmax(0,40.37em) 240px;gap:56px;align-items:start}
+.prose[data-toc]{max-width:none;display:grid;grid-template-columns:minmax(0,40.37em) 240px;column-gap:56px;row-gap:0;align-items:start}
 .prose[data-toc]>*{grid-column:1}
+main .prose.prose[data-toc]>:is(p,ul,ol)+p{margin-top:0}
+main .prose.prose[data-toc]>:is(p,ul,ol)+h2{margin-top:32px}
+main .prose.prose[data-toc]>p+.dtable-wrap{margin-top:24px}
 .prose[data-toc]>nav.toc{grid-column:2;grid-row:1/span 60;position:sticky;top:96px;margin:0}
 nav.toc ol{flex-direction:column;gap:0}
 nav.toc a{border:0;background:none;padding:0;min-height:40px;border-radius:0}
@@ -1021,7 +1049,7 @@ letter-spacing:.12em;text-transform:uppercase;padding:8px 14px;border-radius:99p
 background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow)}
 .dtable{position:relative}
 .dtable caption{caption-side:top;text-align:left;font:600 .82rem/1.4 var(--font);letter-spacing:.09em;
-text-transform:uppercase;color:var(--body);padding:0 0 12px;width:100%}
+text-transform:uppercase;color:var(--body);padding:0 0 12px 2px;width:100%}
 .dtable th,.dtable td{padding:14px 18px;text-align:left;font-size:.95rem;border-top:1px solid var(--line)}
 .dtable thead th{background:var(--chip);border-top:0;color:var(--ink);
 font:700 .82rem/1.3 var(--font);letter-spacing:.06em;text-transform:uppercase}
@@ -1036,6 +1064,8 @@ font:700 .82rem/1.3 var(--font);letter-spacing:.06em;text-transform:uppercase}
 .dtable tbody th{padding:0 0 8px;border:0;font-size:1rem}
 .dtable td{padding:3px 0;border:0;display:flex;justify-content:space-between;gap:16px}
 .dtable td::before{content:attr(data-l);color:var(--body);font-weight:600}
+.dtable caption{display:block;padding:14px 18px 12px;background:var(--chip);border-bottom:1px solid var(--line)}
+.dtable tbody tr:first-child{border-top:0}
 }
 .person{background:transparent;border:0}
 .person .wrap{grid-template-columns:.8fr 1.2fr;gap:44px}
@@ -1184,6 +1214,7 @@ footer li a,footer a,.tb-mail{display:inline-flex;align-items:center;min-height:
 .faq summary,.qa summary{min-height:46px;display:flex;align-items:center}
 footer li{margin-bottom:0}
 .cta-pair .btn,.hero-cta .btn,.hero-actions .btn,.midcta .btn,.mc-btns .btn{min-height:48px}
+.midcta .mc-btns .btn{flex:1 1 auto;white-space:nowrap}
 }
 @media(max-width:420px){
 .wrap{padding-left:16px;padding-right:16px}
@@ -1304,7 +1335,7 @@ html.js .step .seg::before{transform:scaleY(1)!important}
   <div class="wrap hero-2col">
     <div>
       <span class="kicker">Free 15 point site check</span>
-      <h1>A free website audit: fifteen checks, and what 1,089 sites got wrong.</h1>
+      <h1>A free website audit: fifteen checks, and what 1,095 sites got wrong.</h1>
       <p class="lead">Send a web address and the website audit comes back in writing within two working days. It says what is holding the site back, in the order worth fixing. No call needed, nothing to install.</p>
       <div class="hero-cta" data-cta-anchor>
         <a class="btn" data-warm href="mailto:hello@joharcreativ.com?subject=Free%2015%20point%20site%20check&amp;body=Hi%20Johar%2C%0A%0AMy%20website%3A%20%0AWhat%20I%20need%3A%20%0A">Email me your web address</a>
@@ -1312,10 +1343,10 @@ html.js .step .seg::before{transform:scaleY(1)!important}
       </div>
       <p class="hero-note">Free, and yours to keep. Use it to brief whoever you hire, even if that is not me.</p>
     <a class="proofline rv d2" href="/resources/1000-websites-audited/">
-  <span class="pl-num">1,089</span>
+  <span class="pl-num">1,095</span>
   <span class="pl-txt">
     <span class="pl-lead">business websites audited against this list</span>
-    <span class="pl-sub">More than half were slow to answer, a quarter had no structured data, and 56 did not answer at all. <span class="pl-go">Read the findings &#10148;</span></span>
+    <span class="pl-sub">Nearly half were slow to answer, almost a quarter had no structured data, and 61 did not answer at all. <span class="pl-go">Read the findings &#10148;</span></span>
   </span>
 </a></div>
     <div class="hero-art" data-cards="2"><span class="h-blob" aria-hidden="true"></span><aside class="hero-card" aria-label="What you get">
@@ -1323,14 +1354,14 @@ html.js .step .seg::before{transform:scaleY(1)!important}
       <p class="hc-sub">One written report, in plain English.</p>
       <ul><li><b>Within two working days</b><span>By email</span></li><li><b>Ranked, not listed</b><span>Worst first, by what it costs you</span></li><li><b>Yours to keep</b><span>Even if you never reply</span></li></ul>
       <p class="hc-note">Free means free. No call to sit through, and no paid version of this report.</p>
-    </aside><figure class="hcard hc-metric" aria-label="1,089 business websites audited against this list"><p class="hc-k">From the audit</p><p class="hc-big" data-to="1089">1,089</p><p class="hc-sub2">business websites audited against this list</p><ul class="hc-rows"><li><b>More than half</b><span>were slow to answer</span></li><li><b>56</b><span>did not answer at all</span></li></ul></figure></div>
+    </aside><figure class="hcard hc-metric" aria-label="1,095 business websites audited against this list"><p class="hc-k">From the audit</p><p class="hc-big" data-to="1095">1,095</p><p class="hc-sub2">business websites audited against this list</p><ul class="hc-rows"><li><b>Nearly half</b><span>were slow to answer</span></li><li><b>61</b><span>did not answer at all</span></li></ul></figure></div>
   </div>
 </section><section class="wck-sec" id="check-now"><div class="wrap"><h2>Check it now, then read the rest</h2><p class="sub">Eleven of the fifteen points run on the spot. The other four need somebody reading the site, and those come back in the written check.</p><form id="wck-form" class="wck-form" novalidate><label for="wck-url">Your web address</label><div class="wck-in"><input id="wck-url" type="url" inputmode="url" autocomplete="url" placeholder="yourcompany.com" spellcheck="false"><button class="btn" type="submit">Check it</button></div><p class="wck-note">Nothing is stored. The address goes to the checker and nowhere else.</p></form><div id="wck-out" class="wck-out" role="status" aria-live="polite" hidden></div></div></section>
 
 <section class="center" id="points">
   <div class="wrap">
     <h2 id="the-fifteen-points">The fifteen points<span class="bar"></span></h2>
-    <p class="sub">Every one is answerable from a web address alone. Six come from auditing <a href="/resources/1000-websites-audited/">1,089 business websites</a>. Open any point to see what I look for.</p>
+    <p class="sub">Every one is answerable from a web address alone. Six come from auditing <a href="/resources/1000-websites-audited/">1,095 business websites</a>. Open any point to see what I look for.</p>
 
     <div class="pts-bar">
       <span class="pts-count"><b>15</b> checks &middot; <b>4</b> questions</span>
@@ -1338,14 +1369,14 @@ html.js .step .seg::before{transform:scaleY(1)!important}
     <div class="pts-2col" data-open>
       <div class="pts-col">
 
-        <p class="pts-grp" id="does-it-work"><span>1&ndash;4</span> Does it work at all</p>
+        <p class="pts-grp" id="does-it-work"><span>1 to 4</span> Does it work at all</p>
         <div class="pt"><span class="pt-n" aria-hidden="true">1</span><h3 class="pt-h">Does it load, every time</h3><div class="pt-d"><p>The most basic check, and the one that fails most brutally. Fifty six of the sites I checked did not respond at all. A site that is down when a buyer arrives has no other problems worth discussing.</p></div></div>
-        <div class="pt"><span class="pt-n" aria-hidden="true">2</span><h3 class="pt-h">How fast the content appears</h3><div class="pt-d"><p>Measured on a mid range Android over 4G, not on a fast laptop. Under two seconds is the standard I hold my own builds to. Just over half the sites I audited responded slowly.</p></div></div>
+        <div class="pt"><span class="pt-n" aria-hidden="true">2</span><h3 class="pt-h">How fast the content appears</h3><div class="pt-d"><p>Measured on a mid range Android over 4G, not on a fast laptop. Under two seconds is the standard I hold my own builds to. Nearly half the sites I audited responded slowly.</p></div></div>
         <div class="pt"><span class="pt-n" aria-hidden="true">3</span><h3 class="pt-h">Layout on real screens</h3><div class="pt-d"><p>Checked across the sizes people actually use, from a small phone to a wide desktop. Anything cut off, overflowing, or scrolling sideways. Broken layouts on a phone lose the visitor before a word is read.</p></div></div>
         <div class="pt"><span class="pt-n" aria-hidden="true">4</span><h3 class="pt-h">Usable with a thumb</h3><div class="pt-d"><p>Buttons and links big enough to hit, text big enough to read without pinching, and enough contrast to be legible outdoors. Small targets cost you enquiries quietly.</p></div></div>
 
-        <p class="pts-grp" id="can-google-read-it"><span>5&ndash;9</span> Can Google read it</p>
-        <div class="pt"><span class="pt-n" aria-hidden="true">5</span><h3 class="pt-h">Titles and descriptions</h3><div class="pt-d"><p>Whether every page that matters has a title and a meta description, and whether they say something a person would click. A quarter of the sites I audited had no description at all.</p></div></div>
+        <p class="pts-grp" id="can-google-read-it"><span>5 to 9</span> Can Google read it</p>
+        <div class="pt"><span class="pt-n" aria-hidden="true">5</span><h3 class="pt-h">Titles and descriptions</h3><div class="pt-d"><p>Whether every page that matters has a title and a meta description, and whether they say something a person would click. About a fifth of the sites I audited had no description at all.</p></div></div>
         <div class="pt"><span class="pt-n" aria-hidden="true">6</span><h3 class="pt-h">Headings that make sense</h3><div class="pt-d"><p>One clear H1 per page, and a heading order that describes the page rather than decorating it. It is a small thing that keeps turning out to correlate with everything else.</p></div></div>
         <div class="pt"><span class="pt-n" aria-hidden="true">7</span><h3 class="pt-h">Structured data</h3><div class="pt-d"><p>Whether it is there, whether it is valid, and whether it describes what the business actually is. Twenty seven per cent of the sites I audited had none at all, which is a free advantage left on the table.</p></div></div>
         <div class="pt"><span class="pt-n" aria-hidden="true">8</span><h3 class="pt-h">Secure all the way through</h3><div class="pt-d"><p>HTTPS is not the end of it. Insecure resources loading on a secure page still break the padlock and still get flagged, and it is usually a leftover nobody noticed.</p></div></div>
@@ -1354,13 +1385,13 @@ html.js .step .seg::before{transform:scaleY(1)!important}
       </div>
       <div class="pts-col">
 
-        <p class="pts-grp" id="is-it-earning"><span>10&ndash;13</span> Is it earning</p>
+        <p class="pts-grp" id="is-it-earning"><span>10 to 13</span> Is it earning</p>
         <div class="pt"><span class="pt-n" aria-hidden="true">10</span><h3 class="pt-h">Visible for what you sell</h3><div class="pt-d"><p>Not your own company name, which you will rank for regardless. The searches that mean money, and whether you are anywhere near them today.</p></div></div>
         <div class="pt"><span class="pt-n" aria-hidden="true">11</span><h3 class="pt-h">Which searches you could win</h3><div class="pt-d"><p>An honest read of what you are up against. Some searches are worth pursuing and some are not worth your budget, and saying which is more useful than a list of keywords.</p></div></div>
         <div class="pt"><span class="pt-n" aria-hidden="true">12</span><h3 class="pt-h">The pages that sell, reachable</h3><div class="pt-d"><p>How the site links to itself, and whether the pages that earn are one click from the front or buried four deep behind a menu nobody opens.</p></div></div>
         <div class="pt"><span class="pt-n" aria-hidden="true">13</span><h3 class="pt-h">Old addresses still landing</h3><div class="pt-d"><p>After a redesign or a move, old URLs often die quietly and take their rankings with them. This is the check that most often finds something already lost.</p></div></div>
 
-        <p class="pts-grp" id="will-it-cause-trouble"><span>14&ndash;15</span> Will it cause you trouble</p>
+        <p class="pts-grp" id="will-it-cause-trouble"><span>14 to 15</span> Will it cause you trouble</p>
         <div class="pt"><span class="pt-n" aria-hidden="true">14</span><h3 class="pt-h">Tracking that waits for consent</h3><div class="pt-d"><p>Watched on the network rather than taken from a plugin's description of itself. This is the part regulators act on, and the part most banners get wrong by default. I also check whether your analytics is recording anything at all, because plenty are not.</p></div></div>
         <div class="pt"><span class="pt-n" aria-hidden="true">15</span><h3 class="pt-h">Legal pages that hold up</h3><div class="pt-d"><p>Privacy, cookies, and an <a href="/resources/impressum-english-website/">Impressum where you trade</a>. Present is not the same as correct: they have to match what the site actually does and actually loads.</p></div></div>
 
@@ -1517,7 +1548,7 @@ html.js .step .seg::before{transform:scaleY(1)!important}
       <div>
         <h4>Company</h4>
         <ul>
-          <li><a href="/#reviews">Reviews</a></li>
+          <li><a href="/#testimonials">Reviews</a></li>
           <li><a href="/pricing/">Pricing</a></li>
           <li><a href="/about/">About</a></li>
           <li><a href="/contact/">Contact</a></li>
